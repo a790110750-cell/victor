@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cursor 学习助手</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="container page-header">
+      <nav class="top-nav" aria-label="主导航">
+        <div class="top-nav-links">
+          <a href="#roadmapList">首页</a>
+          <a href="#taskList">学习</a>
+          <a href="#faqList">帮助</a>
+          <a href="#navGlossarySearchInput">术语</a>
+          <a href="#checklist">检查</a>
+        </div>
+        <div class="nav-search">
+          <input
+            id="navGlossarySearchInput"
+            type="text"
+            placeholder="查询术语..."
+            aria-label="查询术语"
+            autocomplete="off"
+          />
+          <button id="mobileSearchToggleBtn" class="mobile-search-btn" type="button" aria-label="打开术语搜索">🔍</button>
+          <section id="navSearchPanel" class="nav-search-panel" hidden>
+            <div class="nav-search-panel-head">
+              <input
+                id="mobileGlossarySearchInput"
+                type="text"
+                placeholder="输入术语，例如：CSS / API / JSON"
+                aria-label="移动端查询术语"
+                autocomplete="off"
+              />
+              <button id="mobileSearchCloseBtn" type="button" class="close-btn">关闭</button>
+            </div>
+            <p id="navSearchHint" class="muted">输入术语查看解释</p>
+            <dl id="navSearchResults" class="glossary-inline-results"></dl>
+          </section>
+        </div>
+      </nav>
+    </header>
+
+    <section class="container hero">
+      <div class="hero-main">
+        <p class="hero-eyebrow">Cursor Learning Lab</p>
+        <h1>Vibe <span>Workshop</span></h1>
+        <p>为了让你轻松上手网页开发，从搭建、维护到部署，按步骤完成一整套学习动作。</p>
+        <div class="hero-actions">
+          <button id="markAllPendingBtn" class="btn btn-secondary">全部设为未完成</button>
+          <button id="markAllDoneBtn" class="btn">全部设为完成</button>
+        </div>
+      </div>
+      <aside class="hero-side card">
+        <h3>版本卡</h3>
+        <p>当前是 MVP 版本，目标是先跑通流程，再逐步提升 UI 和功能。</p>
+        <small>Release: v0.1.0</small>
+      </aside>
+      <div class="hero-search">
+        <input type="text" placeholder="搜索模块..." aria-label="搜索模块" />
+      </div>
+    </section>
+
+    <main class="container grid">
+      <section class="card">
+        <h2>学习路线图</h2>
+        <p id="roadmapHint" class="muted">按顺序学习：当前阶段完成后才会解锁下一阶段。</p>
+        <ol id="roadmapList" class="roadmap"></ol>
+      </section>
+
+      <section class="card">
+        <h2>任务打卡</h2>
+        <p id="taskPhaseTitle" class="muted">当前阶段：-</p>
+        <div class="progress-wrap">
+          <label for="progressBar">当前进度</label>
+          <progress id="progressBar" value="0" max="100"></progress>
+          <span id="progressText">0%</span>
+        </div>
+        <ul id="taskList" class="task-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Cursor 常见问题</h2>
+        <div id="faqList" class="faq-list"></div>
+      </section>
+
+      <section class="card">
+        <h2>维护日志模板</h2>
+        <p class="muted">每次改动前后记录一下，避免越改越乱。</p>
+        <textarea id="logTemplate" rows="9" readonly></textarea>
+      </section>
+
+      <section class="card card-wide">
+        <h2>回归检查清单</h2>
+        <ul id="checklist" class="checklist"></ul>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <small>默认技术方案：HTML + CSS + JavaScript | 部署：Vercel</small>
+    </footer>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
